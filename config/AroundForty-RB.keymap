@@ -335,9 +335,10 @@
 
         AutoMouse {
             display-name = "AutoMouse";
-            /* Above NAGINATA and Gesture; pointer movement activates it. */
+            /* Above NAGINATA and Gesture; pointer movement activates it.
+             * Hold P for scroll mode; release to return to cursor movement. */
             bindings = <
-&trans  &trans  &trans  &trans  &trans          &trans  &trans    &trans    &trans    &trans
+&trans  &trans  &trans  &trans  &trans          &trans  &trans    &trans    &trans    &mo NUM_SCROLL_LAYER
 &trans  &trans  &trans  &trans  &trans          &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans
