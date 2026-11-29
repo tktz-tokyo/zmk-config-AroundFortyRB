@@ -65,7 +65,7 @@
             slow-release;
             bindings = <&mo GESTURE_LAYER>;
             key-positions = <0 1>;
-            layers = <MAC_BASE_LAYER NAGINATA_LAYER>;
+            layers = <MAC_BASE_LAYER NAGINATA_LAYER AUTO_MOUSE_LAYER>;
         };
 
         // Scroll by holding O+P from Base, Naginata, or AutoMouse.
