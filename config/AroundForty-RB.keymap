@@ -68,6 +68,15 @@
             layers = <MAC_BASE_LAYER NAGINATA_LAYER>;
         };
 
+        // Scroll by holding O+P from Base, Naginata, or AutoMouse.
+        combo_scroll_layer {
+            timeout-ms = <50>;
+            slow-release;
+            bindings = <&mo NUM_SCROLL_LAYER>;
+            key-positions = <8 9>; // O + P
+            layers = <MAC_BASE_LAYER WIN_BASE_LAYER NAGINATA_LAYER AUTO_MOUSE_LAYER>;
+        };
+
         combo_ng_on {
             timeout-ms = <300>;
             bindings = <&ng_on>;
@@ -336,9 +345,9 @@
         AutoMouse {
             display-name = "AutoMouse";
             /* Above NAGINATA and Gesture; pointer movement activates it.
-             * Hold P for scroll mode; release to return to cursor movement. */
+             * Hold O+P combo for scroll mode; release both to return to cursor movement. */
             bindings = <
-&trans  &trans  &trans  &trans  &trans          &trans  &trans    &trans    &trans    &mo NUM_SCROLL_LAYER
+&trans  &trans  &trans  &trans  &trans          &trans  &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans          &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans
