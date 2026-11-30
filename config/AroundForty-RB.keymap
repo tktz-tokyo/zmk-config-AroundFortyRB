@@ -23,6 +23,8 @@
 
 &mt {
     flavor = "balanced";
+    // Match AeroGU34 Mod-Tap: hold modifiers after 300 ms.
+    tapping-term-ms = <300>;
     quick-tap-ms = <0>;
 };
 
@@ -228,8 +230,8 @@
             display-name = "Mac-Base";
             bindings = <
 &kp Q       &kp W         &kp E         &kp R                 &kp T                             &kp Y        &kp U        &kp I          &kp O           &kp P
-&kp A       &kp S         &kp D         &kp F                 &kp G                             &kp H        &kp J        &kp K          &kp L           &lt AML_LAYER SEMICOLON
-&kp Z       &kp X         &kp C         &kp V                 &kp B        &mac_ime             &kp N        &kp M        &kp COMMA      &kp DOT         &mt RIGHT_SHIFT SLASH
+&mt LCTRL A  &kp S         &kp D         &kp F                 &kp G                             &kp H        &kp J        &kp K          &kp L           &lt AML_LAYER SEMICOLON
+&mt LEFT_SHIFT Z  &mt LEFT_ALT X  &mt LEFT_GUI C  &kp V                 &kp B        &mac_ime             &kp N        &kp M        &kp COMMA      &kp DOT         &mt RIGHT_SHIFT SLASH
 &kp LCTRL   &kp LEFT_ALT  &kp LEFT_GUI  &lt NUM_SCROLL_LAYER LANGUAGE_2  &mt LEFT_SHIFT SPACE  &mo MAC_FNC_LAYER  &mt LEFT_SHIFT SPACE  &kp AT_SIGN  &kp BACKSPACE  &mo SETTINGS_LAYER  &lt MAC_COMMON_LAYER DEL
             >;
         };
@@ -238,8 +240,8 @@
             display-name = "Win-Base";
             bindings = <
 &kp Q             &kp W     &kp E     &kp R                 &kp T                          &kp Y        &kp U        &kp I          &kp O            &kp P
-&kp A             &kp S     &kp D     &kp F                 &kp G                          &kp H        &kp J        &kp K          &kp L            &lt V_SCROLL_LAYER MINUS
-&mt LEFT_SHIFT Z  &kp X     &kp C     &kp V                 &kp B        &ime_tog          &kp N        &kp M        &kp COMMA      &kp DOT          &mt RIGHT_SHIFT SLASH
+&mt LCTRL A       &kp S     &kp D     &kp F                 &kp G                          &kp H        &kp J        &kp K          &kp L            &lt V_SCROLL_LAYER MINUS
+&mt LEFT_SHIFT Z  &mt LEFT_ALT X  &mt LEFT_GUI C  &kp V                 &kp B        &ime_tog          &kp N        &kp M        &kp COMMA      &kp DOT          &mt RIGHT_SHIFT SLASH
 &kp LCTRL         &kp LGUI  &kp LALT  &mt LSHFT LANGUAGE_1  &lt WIN_FNC_LAYER SPACE  &lt NUM_SCROLL_LAYER LANGUAGE_2  &lt WIN_COMMON_LAYER ENTER  &kp AT_SIGN  &kp BACKSPACE  &lt SETTINGS_LAYER RIGHT_GUI  &kp DEL
             >;
         };
