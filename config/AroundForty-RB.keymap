@@ -95,6 +95,15 @@
 
         // Hold the left Layer 6 thumb key and right Space/Shift thumb key
         // together to use Command shortcuts from Naginata via the Base layer.
+        // Same thumb chord on Base: hold Command without toggling Naginata.
+        combo_base_command {
+            timeout-ms = <50>;
+            slow-release;
+            bindings = <&kp LEFT_GUI>;
+            key-positions = <34 37>;
+            layers = <MAC_BASE_LAYER WIN_BASE_LAYER>;
+        };
+
         combo_naginata_command {
             timeout-ms = <50>;
             slow-release;
