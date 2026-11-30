@@ -10,11 +10,21 @@ zmkの薙刀式v16を実装しています。
 - RGB LED widget 用に `caksoylar/zmk-rgbled-widget` を使用しています。
 - ZMK Studio に対応しています。右手側が central で、USB UART snippet を有効にしています。
 - `Mac-Base` をデフォルトレイヤー、`Win-Base` を Windows 用レイヤーとして用意しています。
-- 薙刀式入力用に `eswai/zmk-naginata` を `west.yml` から取り込んでいます。
+- 薙刀式入力用に `tktz-tokyo/zmk-naginata` の特定コミットを `west.yml` から取り込んでいます（Studio表示用のHID情報を追加した版）。
 
 利用ガイド:
 
 https://note.com/razily/n/n0b3c5ff58d92
+
+## 32キー機との操作共通化
+
+32キー機（Aerogu34など）と操作を揃え、少ない親指キーでも修飾キーを使えるようにしています。
+
+- **Command Combo**：左外側のNum/英数キーと右側のSpace/Shiftキーを同時押しすると `Command`。Mac Baseでは直接Commandを入力し、薙刀式では一時的にBaseへ移動してCommandを保持し、離すと薙刀式に戻ります。
+- **BaseのMod-Tap**：キーを短押しすると文字、長押しすると修飾キーになります。左手は `A`＝Control、`Z`＝Shift、`X`＝Option、`C`＝Command。右手は `,`＝Command、`.`＝Option、`/`＝Shift、`;`＝Controlです。
+- 薙刀式の文字入力キー自体はMod-Tap化せず、同時押し入力との競合を避けています。
+
+これらの操作は実機確認済みです。親指Command Comboの詳細と検証状況は[共通Issue #20](https://github.com/tktz-tokyo/naginata-split-keyboard-layout/issues/20)を参照してください。
 
 ## Build
 
