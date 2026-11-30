@@ -70,14 +70,8 @@
             layers = <MAC_BASE_LAYER NAGINATA_LAYER AUTO_MOUSE_LAYER>;
         };
 
-        // Scroll by holding O+P from Base, Naginata, or AutoMouse.
-        combo_scroll_layer {
-            timeout-ms = <50>;
-            slow-release;
-            bindings = <&mo NUM_SCROLL_LAYER>;
-            key-positions = <8 9>; // O + P
-            layers = <MAC_BASE_LAYER WIN_BASE_LAYER NAGINATA_LAYER AUTO_MOUSE_LAYER>;
-        };
+        // Diagnostic only: disable O+P combo to isolate P single-press.
+        // This temporarily disables the usual scroll combo.
 
         combo_ng_on {
             timeout-ms = <300>;
@@ -249,8 +243,8 @@
             display-name = "Mac-Base";
             bindings = <
 &kp Q       &kp W         &kp E         &kp R                 &kp T                             &kp Y        &kp U        &kp I          &kp O           &kp P
-&mt LCTRL A  &kp S         &kp D         &kp F                 &kp G                             &kp H        &kp J        &kp K          &kp L           &mt RIGHT_CONTROL SEMICOLON
-&mt LEFT_SHIFT Z  &mt LEFT_ALT X  &mt LEFT_GUI C  &kp V                 &kp B        &mac_ime             &kp N        &kp M        &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
+&kp A        &kp S         &kp D         &kp F                 &kp G                             &kp H        &kp J        &kp K          &kp L           &mt RIGHT_CONTROL SEMICOLON
+&kp Z            &mt LEFT_ALT X  &mt LEFT_GUI C  &kp V                 &kp B        &mac_ime             &kp N        &kp M        &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL   &kp LEFT_ALT  &kp LEFT_GUI  &lt NUM_SCROLL_LAYER LANGUAGE_2  &mt LEFT_SHIFT SPACE  &mo MAC_FNC_LAYER  &mt LEFT_SHIFT SPACE  &kp AT_SIGN  &kp BACKSPACE  &mo SETTINGS_LAYER  &lt MAC_COMMON_LAYER DEL
             >;
         };
