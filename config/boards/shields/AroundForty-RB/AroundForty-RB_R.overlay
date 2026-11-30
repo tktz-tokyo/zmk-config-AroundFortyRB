@@ -102,6 +102,8 @@
         zephyr,axis-y = <INPUT_REL_Y>;
         res-cpi = <400>;
         motion-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        // Match the legacy driver's SMART_ALGORITHM=y where supported.
+        smart-mode;
         force-awake;
     };
 };
