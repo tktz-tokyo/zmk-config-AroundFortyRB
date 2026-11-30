@@ -9,8 +9,9 @@ manifest:
     - name: caksoylar
       url-base: https://github.com/caksoylar
     # 薙刀式入力モジュール
-    - name: eswai
-      url-base: https://github.com/eswai
+    # Keep the original Naginata behavior, plus Studio HID labels.
+    - name: tktz
+      url-base: https://github.com/tktz-tokyo
     # トラックボールジェスチャーモジュール
     - name: kot149
       url-base: https://github.com/kot149
@@ -26,8 +27,9 @@ manifest:
       remote: caksoylar
       revision: v0.3-branch
     - name: zmk-naginata
-      remote: eswai
-      revision: 71c0070
+      remote: tktz
+      # Original eswai 71c0070 + HID-usage metadata only.
+      revision: 55cf2132377075b1d91f526efa33d906d08d8074
     - name: zmk-mouse-gesture
       remote: kot149
       revision: v1
