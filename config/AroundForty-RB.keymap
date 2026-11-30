@@ -14,6 +14,8 @@
 
 #include <behaviors/rgbled_widget.dtsi>
 #include <behaviors.dtsi>
+// Expose &rmacro to DYA key-binding picker; runtime slots are edited in Studio.
+#include <behaviors/runtime_macro.dtsi>
 #include <behaviors/naginata.dtsi>
 #include <mouse-gesture.dtsi>
 #include <dt-bindings/zmk/bt.h>
