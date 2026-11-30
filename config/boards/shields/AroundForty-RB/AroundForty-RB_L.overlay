@@ -10,3 +10,12 @@
             , <&gpio0 9 GPIO_ACTIVE_HIGH>
             ;
 };
+
+/* Zephyr 4 board target does not pick up legacy rgbled_adapter board overlay. */
+/ {
+    aliases {
+        led-red = &led0;
+        led-green = &led1;
+        led-blue = &led2;
+    };
+};
