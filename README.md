@@ -20,7 +20,7 @@ https://note.com/razily/n/n0b3c5ff58d92
 
 32キー機（Aerogu34など）と操作を揃え、少ない親指キーでも修飾キーを使えるようにしています。
 
-- **Command Combo**：左外側のNum/英数キーと右側のSpace/Shiftキーを同時押しすると `Command`。Mac Baseでは直接Commandを入力し、薙刀式では一時的にBaseへ移動してCommandを保持し、離すと薙刀式に戻ります。
+- **Command Combo**：**Vの下の親指キー（左側のNum/英数キー）とNの下の親指キー（右側のSpace/Shiftキー）**を同時押しすると `Command`。Mac Baseでは直接Commandを入力し、薙刀式では一時的にBaseへ移動してCommandを保持し、離すと薙刀式に戻ります。
 - **BaseのMod-Tap**：キーを短押しすると文字、長押しすると修飾キーになります。左手は `A`＝Control、`Z`＝Shift、`X`＝Option、`C`＝Command。右手は `,`＝Command、`.`＝Option、`/`＝Shift、`;`＝Controlです。
 - 薙刀式の文字入力キー自体はMod-Tap化せず、同時押し入力との競合を避けています。
 
