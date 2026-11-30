@@ -38,6 +38,9 @@ manifest:
       remote: kot149
       revision: v1
     # DYA Studio protocol modules. Feature flags are enabled only for the central.
+    # Persistence backend required by runtime combo/macro and OS detection.
+    - name: zmk-feature-custom-settings
+      remote: cormoran
     - name: zmk-feature-fast-keymap
       remote: cormoran
     - name: zmk-feature-runtime-combo
