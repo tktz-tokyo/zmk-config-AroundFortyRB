@@ -45,6 +45,9 @@ manifest:
       remote: cormoran
     - name: zmk-feature-runtime-macro
       remote: cormoran
+    # Live mouse scaling/rotation via DYA Trackball tab (Auto Mouse remains static).
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
     - name: zmk-module-ble-management
       remote: cormoran
     - name: zmk-feature-os-detection
