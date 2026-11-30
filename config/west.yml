@@ -26,7 +26,8 @@ manifest:
       import: app/west.yml
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: v0.3-branch
+      # Zephyr 4 / cormoran ZMK API: endpoint_get_selected()
+      revision: main
     - name: zmk-naginata
       remote: tktz
       # Original eswai 71c0070 + HID-usage metadata only.
