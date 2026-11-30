@@ -10,6 +10,7 @@
 #define AML_LAYER 9
 #define NAGINATA_LAYER 10
 #define GESTURE_LAYER 11
+#define AUTO_MOUSE_LAYER 12
 
 #include <behaviors/rgbled_widget.dtsi>
 #include <behaviors.dtsi>
@@ -22,6 +23,8 @@
 
 &mt {
     flavor = "balanced";
+    // Match AeroGU34 Mod-Tap: hold modifiers after 300 ms.
+    tapping-term-ms = <300>;
     quick-tap-ms = <0>;
 };
 
@@ -64,7 +67,16 @@
             slow-release;
             bindings = <&mo GESTURE_LAYER>;
             key-positions = <0 1>;
-            layers = <MAC_BASE_LAYER NAGINATA_LAYER>;
+            layers = <MAC_BASE_LAYER NAGINATA_LAYER AUTO_MOUSE_LAYER>;
+        };
+
+        // Scroll by holding O+P from Base, Naginata, or AutoMouse.
+        combo_scroll_layer {
+            timeout-ms = <50>;
+            slow-release;
+            bindings = <&mo NUM_SCROLL_LAYER>;
+            key-positions = <8 9>; // O + P
+            layers = <MAC_BASE_LAYER WIN_BASE_LAYER NAGINATA_LAYER AUTO_MOUSE_LAYER>;
         };
 
         combo_ng_on {
@@ -79,6 +91,25 @@
             bindings = <&ng_off>;
             key-positions = <13 14>;
             layers = <MAC_BASE_LAYER NAGINATA_LAYER>;
+        };
+
+        // Hold the left Layer 6 thumb key and right Space/Shift thumb key
+        // together to use Command shortcuts from Naginata via the Base layer.
+        // Same thumb chord on Base: hold Command without toggling Naginata.
+        combo_base_command {
+            timeout-ms = <50>;
+            slow-release;
+            bindings = <&kp LEFT_GUI>;
+            key-positions = <34 37>;
+            layers = <MAC_BASE_LAYER WIN_BASE_LAYER>;
+        };
+
+        combo_naginata_command {
+            timeout-ms = <50>;
+            slow-release;
+            bindings = <&base_with_mod LEFT_GUI>;
+            key-positions = <34 37>;
+            layers = <NAGINATA_LAYER>;
         };
 
         combo_return {
@@ -218,8 +249,8 @@
             display-name = "Mac-Base";
             bindings = <
 &kp Q       &kp W         &kp E         &kp R                 &kp T                             &kp Y        &kp U        &kp I          &kp O           &kp P
-&kp A       &kp S         &kp D         &kp F                 &kp G                             &kp H        &kp J        &kp K          &kp L           &lt AML_LAYER SEMICOLON
-&kp Z       &kp X         &kp C         &kp V                 &kp B        &mac_ime             &kp N        &kp M        &kp COMMA      &kp DOT         &mt RIGHT_SHIFT SLASH
+&mt LCTRL A  &kp S         &kp D         &kp F                 &kp G                             &kp H        &kp J        &kp K          &kp L           &mt RIGHT_CONTROL SEMICOLON
+&mt LEFT_SHIFT Z  &mt LEFT_ALT X  &mt LEFT_GUI C  &kp V                 &kp B        &mac_ime             &kp N        &kp M        &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL   &kp LEFT_ALT  &kp LEFT_GUI  &lt NUM_SCROLL_LAYER LANGUAGE_2  &mt LEFT_SHIFT SPACE  &mo MAC_FNC_LAYER  &mt LEFT_SHIFT SPACE  &kp AT_SIGN  &kp BACKSPACE  &mo SETTINGS_LAYER  &lt MAC_COMMON_LAYER DEL
             >;
         };
@@ -228,8 +259,8 @@
             display-name = "Win-Base";
             bindings = <
 &kp Q             &kp W     &kp E     &kp R                 &kp T                          &kp Y        &kp U        &kp I          &kp O            &kp P
-&kp A             &kp S     &kp D     &kp F                 &kp G                          &kp H        &kp J        &kp K          &kp L            &lt V_SCROLL_LAYER MINUS
-&mt LEFT_SHIFT Z  &kp X     &kp C     &kp V                 &kp B        &ime_tog          &kp N        &kp M        &kp COMMA      &kp DOT          &mt RIGHT_SHIFT SLASH
+&mt LCTRL A       &kp S     &kp D     &kp F                 &kp G                          &kp H        &kp J        &kp K          &kp L            &mt RIGHT_CONTROL MINUS
+&mt LEFT_SHIFT Z  &mt LEFT_ALT X  &mt LEFT_GUI C  &kp V                 &kp B        &ime_tog          &kp N        &kp M        &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL         &kp LGUI  &kp LALT  &mt LSHFT LANGUAGE_1  &lt WIN_FNC_LAYER SPACE  &lt NUM_SCROLL_LAYER LANGUAGE_2  &lt WIN_COMMON_LAYER ENTER  &kp AT_SIGN  &kp BACKSPACE  &lt SETTINGS_LAYER RIGHT_GUI  &kp DEL
             >;
         };
@@ -329,6 +360,18 @@
 &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        AutoMouse {
+            display-name = "AutoMouse";
+            /* Above NAGINATA and Gesture; pointer movement activates it.
+             * Hold O+P combo for scroll mode; release both to return to cursor movement. */
+            bindings = <
+&trans  &trans  &trans  &trans  &trans          &trans  &trans    &trans    &trans    &trans
+&trans  &trans  &trans  &trans  &trans          &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans
             >;
         };
     };
