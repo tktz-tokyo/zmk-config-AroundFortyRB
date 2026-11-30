@@ -7,6 +7,12 @@
 #define GESTURE_LAYER 11
 #define AUTO_MOUSE_LAYER 12
 
+/* Do not enter AutoMouse for 300 ms after normal keyboard input.
+ * Pointer movement itself is still forwarded to the host. */
+&zip_temp_layer {
+    require-prior-idle-ms = <300>;
+};
+
 &default_transform {
     col-offset = <6>;
 };
