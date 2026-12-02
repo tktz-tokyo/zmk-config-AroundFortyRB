@@ -1,7 +1,11 @@
 manifest:
+  defaults:
+    revision: main
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: cormoran
+      url-base: https://github.com/cormoran
     # PMW3610センサーモジュール
     - name: badjeff
       url-base: https://github.com/badjeff
@@ -17,15 +21,13 @@ manifest:
       url-base: https://github.com/kot149
   projects:
     - name: zmk
-      remote: zmkfirmware
-      revision: v0.3.0
+      remote: cormoran
+      revision: main+dya
       import: app/west.yml
-    - name: zmk-pmw3610-driver
-      remote: badjeff
-      revision: zmk-0.3
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: v0.3-branch
+      # Zephyr 4 / cormoran ZMK API: endpoint_get_selected()
+      revision: main
     - name: zmk-naginata
       remote: tktz
       # Original eswai 71c0070 + HID-usage metadata only.
@@ -33,5 +35,25 @@ manifest:
     - name: zmk-mouse-gesture
       remote: kot149
       revision: v1
+    # DYA Studio protocol modules. Feature flags are enabled only for the central.
+    # Persistence backend required by runtime combo/macro and OS detection.
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+    - name: zmk-feature-fast-keymap
+      remote: cormoran
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+    # Live mouse scaling/rotation via DYA Trackball tab (Auto Mouse remains static).
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
+    - name: zmk-module-ble-management
+      remote: cormoran
+    - name: zmk-feature-os-detection
+      remote: cormoran
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      revision: codex/custom-rpc-rewrite
   self:
     path: config

@@ -2,6 +2,7 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/input_transform.h>
 #include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 
 #define GESTURE_LAYER 11
@@ -46,13 +47,18 @@
         /* Pointer motion enables AutoMouse (layer 12) for 1 second.
          * Scroll and Gesture overrides below take precedence, so their
          * pointer events do not refresh the AutoMouse timeout. */
+        /* DYA mouse runtime processor has default 1:1 scaling; keep existing
+         * Auto Mouse, scroll-layer and gesture-layer paths unchanged.
+         * Only normal pointer movement is initially DYA-tunable. */
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
                            <&zip_xy_scaler 1 1>,
+                           <&mouse_runtime_input_processor>,
                            <&zip_temp_layer AUTO_MOUSE_LAYER 1000>;
 
         scroll-layer {
             layers = <6 7>;
             input-processors = <&zip_xy_to_scroll_mapper>,
+                               <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
                                <&zip_scroll_scaler 1 45>;
         };
 
@@ -98,11 +104,22 @@
         compatible = "pixart,pmw3610";
         reg = <0>;
         spi-max-frequency = <2000000>;
-        evt-type = <INPUT_EV_REL>;
-        x-input-code = <INPUT_REL_X>;
-        y-input-code = <INPUT_REL_Y>;
-        cpi = <400>;
-        irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        /* PMW3610 mounted 90 degrees: map raw X to pointer Y and raw Y to X. */
+        zephyr,axis-x = <INPUT_REL_Y>;
+        zephyr,axis-y = <INPUT_REL_X>;
+        res-cpi = <400>;
+        motion-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        // Match the legacy driver's SMART_ALGORITHM=y where supported.
+        smart-mode;
         force-awake;
+    };
+};
+
+/* Zephyr 4 board target does not pick up legacy rgbled_adapter board overlay. */
+/ {
+    aliases {
+        led-red = &led0;
+        led-green = &led1;
+        led-blue = &led2;
     };
 };
