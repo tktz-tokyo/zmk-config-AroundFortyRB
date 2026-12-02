@@ -24,6 +24,9 @@ manifest:
       remote: cormoran
       revision: main+dya
       import: app/west.yml
+    - name: zmk-driver-pmw3610-with-custom-studio-rpc
+      remote: cormoran
+      revision: main
     - name: zmk-rgbled-widget
       remote: caksoylar
       # Zephyr 4 / cormoran ZMK API: endpoint_get_selected()
