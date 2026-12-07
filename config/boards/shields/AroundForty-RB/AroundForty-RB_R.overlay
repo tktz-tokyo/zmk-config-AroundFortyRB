@@ -5,6 +5,16 @@
 #include <input/processors/runtime-input-processor.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 
+/* Preserve the legacy scroll scale and both axis directions as defaults.
+ * DYA may override these independently of pointer movement. */
+&scroll_runtime_input_processor {
+    scale-multiplier = <1>;
+    scale-divisor = <45>;
+    x-invert;
+    y-invert;
+    active-layers = <0x000000c0>;
+};
+
 #define SETTINGS_LAYER 8
 #define GESTURE_LAYER 11
 #define AUTO_MOUSE_LAYER 12
@@ -51,9 +61,8 @@
         /* Pointer motion enables AutoMouse (layer 12) for 1 second.
          * Scroll and Gesture overrides below take precedence, so their
          * pointer events do not refresh the AutoMouse timeout. */
-        /* DYA mouse runtime processor has default 1:1 scaling; keep existing
-         * Auto Mouse, scroll-layer and gesture-layer paths unchanged.
-         * Only normal pointer movement is initially DYA-tunable. */
+        /* DYA mouse and scroll processors are independent.
+         * Keep the existing Auto Mouse and gesture paths unchanged. */
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>,
                            <&zip_xy_scaler 1 1>,
                            <&mouse_runtime_input_processor>,
@@ -70,8 +79,7 @@
         scroll-layer {
             layers = <6 7>;
             input-processors = <&zip_xy_to_scroll_mapper>,
-                               <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-                               <&zip_scroll_scaler 1 45>;
+                               <&scroll_runtime_input_processor>;
         };
 
         gesture-layer {
